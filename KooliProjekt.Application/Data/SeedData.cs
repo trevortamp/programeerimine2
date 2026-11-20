@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
 using System.Text;
-using KooliProjekt.Application.Infrastructure.Security;
+using KooliProjekt.Application.Authentication;
 
 namespace KooliProjekt.Application.Data
 {
@@ -29,7 +29,7 @@ namespace KooliProjekt.Application.Data
         private static List<User> SeedUsers(ApplicationDbContext context)
         {
             // Kõigil testkasutajatel on sama parool: Parool123!
-            var passwordHash = PasswordHasher.Hash("Parool123!");
+            var passwordHash = PasswordHelper.Hash("Parool123!");
             var users = new List<User>();
 
             for (var i = 0; i < FirstNames.Length; i++)
@@ -44,7 +44,9 @@ namespace KooliProjekt.Application.Data
                     LastName = lastName,
                     UserName = userName,
                     Email = userName + "@example.ee",
-                    PasswordHash = passwordHash
+                    PasswordHash = passwordHash,
+                    // Esimene kasutaja on administraator, ülejäänud tavakasutajad
+                    IsAdmin = i == 0
                 });
             }
 
