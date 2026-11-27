@@ -30,7 +30,8 @@ namespace KooliProjekt.Application.Features.Users
                     Id = x.Id,
                     FullName = x.FirstName + " " + x.LastName,
                     Email = x.Email,
-                    UserName = x.UserName
+                    UserName = x.UserName,
+                    IsAdmin = x.IsAdmin
                 })
                 .GetPagedAsync(request.Page, request.PageSize);
 

@@ -31,7 +31,8 @@ namespace KooliProjekt.Application.Features.Users
                     FirstName = x.FirstName,
                     LastName = x.LastName,
                     Email = x.Email,
-                    UserName = x.UserName
+                    UserName = x.UserName,
+                    IsAdmin = x.IsAdmin
                 })
                 .FirstOrDefaultAsync(cancellationToken);
 

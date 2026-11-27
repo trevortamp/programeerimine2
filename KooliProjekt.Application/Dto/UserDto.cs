@@ -11,5 +11,6 @@ namespace KooliProjekt.Application.Dto
         public string LastName { get; set; }
         public string Email { get; set; }
         public string UserName { get; set; }
+        public bool IsAdmin { get; set; }
     }
 }

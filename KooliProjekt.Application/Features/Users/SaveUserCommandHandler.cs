@@ -1,9 +1,9 @@
 using System;
 using System.Threading;
 using System.Threading.Tasks;
+using KooliProjekt.Application.Authentication;
 using KooliProjekt.Application.Data;
 using KooliProjekt.Application.Infrastructure.Results;
-using KooliProjekt.Application.Infrastructure.Security;
 using MediatR;
 using Microsoft.EntityFrameworkCore;
 
@@ -60,11 +60,12 @@ namespace KooliProjekt.Application.Features.Users
             user.LastName = request.LastName;
             user.Email = request.Email;
             user.UserName = request.UserName;
+            user.IsAdmin = request.IsAdmin;
 
             // Parooli muudetakse ainult siis, kui uus parool anti
             if (!string.IsNullOrWhiteSpace(request.Password))
             {
-                user.PasswordHash = PasswordHasher.Hash(request.Password);
+                user.PasswordHash = PasswordHelper.Hash(request.Password);
             }
 
             await _dbContext.SaveChangesAsync(cancellationToken);
